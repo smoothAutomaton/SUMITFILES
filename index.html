@@ -375,7 +375,7 @@ const tx = async (m, fn) => {
     t.onerror = () => j(t.error);
   });
 };
-const allFiles = () => tx('readonly', s => s.getAll());
+const allFiles = async () => (await tx('readonly', s => s.getAll())).filter(f => !f.meta);
 
 // ==================== ZERO-KNOWLEDGE AES-256-GCM CRYPTO ENGINE ====================
 const b64u = {
@@ -505,7 +505,7 @@ async function pushVaultToGitHub() {
   try {
     const bundle = await buildBundle();
     const encText = await encryptPayload(bundle, pass);
-    localStorage.setItem('vault_enc_cache', encText);
+    try { await tx('readwrite', s => s.put({ id: '__vault_enc_cache__', meta: true, text: encText })); } catch (_) {}
 
     const apiUrl = `https://api.github.com/repos/${repo}/contents/vault.enc`;
     const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
@@ -544,9 +544,12 @@ async function pullVaultFromGitHub(passOverride) {
   let encText;
   try {
     encText = await fetchRemoteVaultText();
-    localStorage.setItem('vault_enc_cache', encText);
+    try { await tx('readwrite', s => s.put({ id: '__vault_enc_cache__', meta: true, text: encText })); } catch (_) {}
   } catch (netErr) {
-    encText = localStorage.getItem('vault_enc_cache');
+    try {
+      const rec = await tx('readonly', s => s.get('__vault_enc_cache__'));
+      encText = rec && rec.text;
+    } catch (_) {}
     if (!encText) throw netErr;
   }
   const bundle = await decryptPayload(encText, pass);
