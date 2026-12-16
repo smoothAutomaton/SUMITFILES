@@ -1,1115 +1,1023 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Georgia</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Private Travel Vault · Sumit &amp; Priyanka</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#f1f5f9;--card:#ffffff;--card2:#f8fafc;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;
+  --ac:#0f766e;--ac2:#0d9488;--acl:#ccfbf1;--ac-ink:#ffffff;
+  --danger:#dc2626;--danger-bg:#fef2f2;--ok:#15803d;--ok-bg:#f0fdf4;--warn:#b45309;--warn-bg:#fffbeb;
+  --shadow:0 6px 24px rgba(15,23,42,.06);--radius:14px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0b1117;--card:#131b24;--card2:#18222e;--ink:#f1f5f9;--mut:#94a3b8;--line:#243242;
+    --ac:#14b8a6;--ac2:#2dd4bf;--acl:#103435;--ac-ink:#04201d;
+    --danger:#f87171;--danger-bg:#2d1519;--ok:#4ade80;--ok-bg:#0f2a1d;--warn:#fbbf24;--warn-bg:#2d220d;
+    --shadow:0 8px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ac);text-decoration:none}
+button,input,select,textarea{font:inherit}
 
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+/* Lock Screen */
+#lockScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,var(--acl),transparent 55%),var(--bg)}
+.lock-box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;box-shadow:var(--shadow);text-align:center}
+.lock-ic{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ac-ink);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+.lock-box h1{margin:0 0 6px;font-size:1.35rem}
+.lock-box p{margin:0 0 18px;color:var(--mut);font-size:.9rem}
+.lock-box input{text-align:center;letter-spacing:.04em;padding:12px 14px;font-size:1rem}
+.lock-status{margin-top:12px;font-size:.86rem;min-height:1.2em}
+.lock-status.err{color:var(--danger)}
+.lock-status.ok{color:var(--ok)}
+.lock-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 
-  <style>
-    body {
-      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-      min-height: 100vh;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      padding-top: 1rem;
-      padding-bottom: 2rem;
-    }
+/* App Shell */
+.hero{background:linear-gradient(135deg,#0f766e 0%,#115e59 55%,#134e4a 100%);color:#fff;padding:18px 16px 20px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.hero-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero h1{margin:0;font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.hero-sub{font-size:.84rem;opacity:.88;margin-top:2px}
+.hero-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.pill-btn:hover{background:rgba(255,255,255,.25)}
 
-    .container {
-      max-width: 900px;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-      padding: 1.5rem;
-      margin-top: 1rem;
-    }
+/* Tabs */
+.tabs-wrap{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:70px;z-index:15}
+.tabs{max-width:980px;margin:0 auto;display:flex;gap:4px;padding:8px 12px;overflow-x:auto}
+.tab{flex:1 0 auto;text-align:center;padding:9px 14px;border-radius:10px;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:.9rem;cursor:pointer;transition:.15s}
+.tab:hover{background:var(--card2);color:var(--ink)}
+.tab.active{background:var(--acl);color:var(--ac)}
 
-    .header {
-      background: linear-gradient(135deg, #2c3e50, #34495e);
-      color: white;
-      padding: 1.5rem;
-      border-radius: 12px;
-      margin-bottom: 1.5rem;
-      text-align: center;
-    }
+main{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+.panel{display:none}.panel.active{display:block}
 
-    .header h2 {
-      margin: 0;
-      font-weight: 600;
-    }
+/* Cards & Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat .k{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-size:1.2rem;font-weight:700;margin-top:2px;color:var(--ink)}
 
-    .cost-card {
-      background: linear-gradient(135deg, #27ae60, #2ecc71);
-      color: white;
-      padding: 1.25rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
-      margin-bottom: 1.5rem;
-    }
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+label{display:block;font-size:.76rem;color:var(--mut);margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);border-color:transparent}
+button{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;font-weight:600;transition:.15s}
+button:hover{filter:brightness(.97)}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+button.danger{background:var(--danger-bg);border-color:transparent;color:var(--danger)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.span2{grid-column:span 2}@media(max-width:520px){.span2{grid-column:auto}}
 
-    .total-cost {
-      font-size: 2.2rem;
-      font-weight: 700;
-    }
+/* Filter Chips */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:.82rem;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.search-in{max-width:260px;padding:6px 11px;font-size:.88rem}
 
-    .accordion-item {
-      border: none;
-      margin-bottom: 0.75rem;
-      border-radius: 10px !important;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
+/* Timeline Itinerary */
+.day{margin-bottom:18px}
+.day h3{margin:0 0 10px;padding:8px 12px;background:var(--acl);color:var(--ac);border-left:4px solid var(--ac);border-radius:8px;font-size:.96rem;display:flex;justify-content:space-between;align-items:center}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px;margin-bottom:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px}
+.ic{font-size:1.35rem;width:36px;height:36px;flex:none;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.tm{width:54px;flex:none;color:var(--ac);font-weight:700;font-size:.9rem;padding-top:6px}
+.bd{flex:1;min-width:0;overflow-wrap:anywhere}
+.bd b{font-size:.98rem}
+.mut{color:var(--mut);font-size:.84rem}
+.x{padding:4px 8px;border:0;background:transparent;color:var(--mut);font-size:1rem}
+.x:hover{color:var(--ink)}
 
-    .accordion-button {
-      background-color: white;
-      font-weight: 600;
-      padding: 1rem 1.25rem;
-      border: none;
-    }
+/* Files & Previews */
+.folders{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.folder{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.folder-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.folder-hd h3{margin:0;font-size:1.05rem}
+.file{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.file:last-child{border:0}
+.att,.pv{display:block;color:var(--ac);font-size:.9rem}
+.att summary,.pv summary{cursor:pointer;font-weight:600;padding:3px 0}
+.pv{flex:1;min-width:0;overflow-wrap:anywhere}
+.pvv{display:block;margin:8px 0;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#0001}
+iframe.pvv{width:100%;height:480px}
+img.pvv{max-height:520px;object-fit:contain}
+.pvrow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.pvl{flex:1 1 280px;min-width:0}.pvr{flex:1 1 240px;min-width:0}
+.tout{margin-top:8px;font-size:.88rem}
+.ttxt{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin:6px 0;max-height:420px;overflow:auto}
+.empty{color:var(--mut);text-align:center;padding:18px 10px;font-size:.9rem}
 
-    .accordion-button:not(.collapsed) {
-      background-color: #f8f9fa;
-      color: #2c3e50;
-      box-shadow: none;
-    }
+/* Alerts */
+.banner{padding:11px 14px;border-radius:10px;font-size:.86rem;margin-bottom:12px;border:1px solid transparent}
+.banner.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.banner.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.banner.err{background:var(--danger-bg);color:var(--danger);border-color:var(--danger)}
 
-    .accordion-button:focus {
-      box-shadow: none;
-      border-color: rgba(0,0,0,.125);
-    }
-
-    .done {
-      text-decoration: line-through;
-      color: #95a5a6;
-    }
-
-    .activity-item {
-      display: flex;
-      align-items: center;
-      padding: 0.75rem;
-      margin: 0.5rem 0;
-      background: #f8f9fa;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .activity-item:hover {
-      background: #e9ecef;
-    }
-
-    .activity-item.done {
-      background: #f0fff4;
-    }
-
-    .cost-badge {
-      background: #e74c3c;
-      color: white;
-      padding: 0.25rem 0.6rem;
-      border-radius: 15px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      margin-left: auto;
-    }
-
-    .plan-input-section {
-      background: #f8f9fa;
-      padding: 1rem;
-      border-radius: 10px;
-      margin-top: 1rem;
-    }
-
-    .btn-add-plan {
-      background: #3498db;
-      color: white;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-add-plan:hover {
-      background: #2980b9;
-      transform: translateY(-1px);
-    }
-
-    .btn-add-cost {
-      background: #2ecc71;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      padding: 0.5rem 1rem;
-      transition: all 0.2s ease;
-    }
-
-    .btn-add-cost:hover {
-      background: #27ae60;
-      transform: translateY(-1px);
-    }
-
-    .plan-list {
-      margin-top: 1rem;
-    }
-
-    .plan-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem;
-      margin: 0.5rem 0;
-      background: white;
-      border: 1px solid #dee2e6;
-      border-radius: 8px;
-    }
-
-    .day-cost {
-      font-weight: 600;
-      color: #2c3e50;
-    }
-  </style>
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:700;background:var(--acl);color:var(--ac)}
+.hidden{display:none!important}
+@media print{
+  .np,#lockScreen,.tabs-wrap,.hero-actions{display:none!important}
+  .panel{display:block!important}
+  #tab-add,#tab-sync{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.item{box-shadow:none;border:1px solid #ddd}
+}
+</style>
 </head>
-
 <body>
 
-<div class="container">
-  <div class="header">
-    <h2><i class="bi bi-geo-alt"></i> 🇬🇪 Georgia</h2>
-  </div>
+<!-- ==================== LOCK SCREEN ==================== -->
+<div id="lockScreen">
+  <div class="lock-box">
+    <div class="lock-ic">🔐</div>
+    <h1>Private Travel Vault</h1>
+    <p>Sumit &amp; Priyanka · AES-256-GCM Encrypted.<br>Nothing readable is ever stored on GitHub.</p>
 
-  <div class="cost-card">
-    <div class="d-flex justify-content-between align-items-center">
-      <div>
-        <h5 class="mb-1">💰 Total Spent</h5>
-        <div class="total-cost">₹ <span id="totalCost">0</span></div>
-      </div>
-      <div style="font-size: 2rem; opacity: 0.8;">
-        <i class="bi bi-wallet2"></i>
-      </div>
+    <div style="text-align:left;margin-bottom:10px">
+      <label for="passIn">Master Passphrase</label>
+      <input id="passIn" type="password" placeholder="Enter your secret passphrase" autocomplete="current-password">
     </div>
-  </div>
+    <button class="p" id="unlockBtn" style="width:100%;padding:12px">🔓 Unlock Vault</button>
+    <div id="lockStatus" class="lock-status"></div>
 
-  <div class="accordion" id="itinerary">
-
-    <!-- DAY 1 -->
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#day1" aria-expanded="true">
-          Day 1 (17th Jan) – Arrival & Old Tbilisi
-          <span class="day-cost ms-auto me-3">₹<span id="day1Cost">0</span></span>
-        </button>
-      </h2>
-      <div id="day1" class="accordion-collapse collapse show" data-bs-parent="#itinerary">
-        <div class="accordion-body">
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                09:20 Land at Tbilisi Airport
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                09:20–10:30  Immigration + luggage
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                10:30–11:15  Airport to Hotel Sole Palace
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                11:15–12:00  Freshen up
-              </label>
-            </div>
-          </div>
-
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                12:00–13:00  Lunch (Old Tbilisi)
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                13:00–15:30  Walk Old Tbilisi :<br>
-                    - Meidan Bazaar<br>
-                    - Abanotubani (Sulphur bath area)<br>
-                    - Leghvtakhevi waterfall<br>
-                    - Peace Bridge
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                16:00–17:00  Cable car → Narikala Fortress
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                17:00–18:00  Sunset views
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                18:30–20:00  Sulphur bath
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day1-act1">
-              <label class="form-check-label" for="day1-act1">
-                20:30  Dinner & rest
-              </label>
-            </div>
-          </div>
-
-
-
-          <div class="plan-input-section">
-            <h6><i class="bi bi-plus-circle"></i> Add Plan to Day 1</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-8">
-                <input type="text" class="form-control" id="day1PlanInput" placeholder="Enter new activity or plan...">
-              </div>
-              <div class="col-md-4">
-                <button class="btn btn-add-plan w-100" onclick="addPlan(1)">
-                  <i class="bi bi-plus-lg"></i> Add Plan
-                </button>
-              </div>
-            </div>
-
-            <div class="plan-list" id="day1Plans">
-              <!-- Additional plans will be added here -->
-            </div>
-          </div>
-
-          <div class="mt-3">
-            <h6><i class="bi bi-cash"></i> Add Cost</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-6">
-                <input type="number" class="form-control new-cost" id="day1CostInput" placeholder="Amount in ₹">
-              </div>
-              <div class="col-md-6">
-                <button class="btn btn-add-cost w-100" onclick="addCost(1)">
-                  <i class="bi bi-plus-lg"></i> Add Cost
-                </button>
-              </div>
-            </div>
-            <div class="mt-2" id="day1Costs">
-              <!-- Cost items will be added here -->
-            </div>
-          </div>
-
-        </div>
-      </div>
+    <div class="lock-foot">
+      <button id="openLocalBtn" type="button" style="font-size:.82rem;padding:7px 11px">📱 Open / Setup Local Data</button>
+      <button id="importEncLockBtn" type="button" style="font-size:.82rem;padding:7px 11px">📂 Unlock Local vault.enc</button>
     </div>
-
-    <!-- DAY 2 -->
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day2">
-          Day 2 (18th Jan) – Tbilisi City
-          <span class="day-cost ms-auto me-3">₹<span id="day2Cost">0</span></span>
-        </button>
-      </h2>
-      <div id="day2" class="accordion-collapse collapse" data-bs-parent="#itinerary">
-        <div class="accordion-body">
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                08:30 – Breakfast
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                09:30–10:30  Holy Trinity Cathedral (Sameba)
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                11:00–12:00  Dry Bridge Flea Market
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                12:30–13:30  Lunch
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                14:00–15:00  Academy of Arts Staircase
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                15:15–16:45  Botanical Garden walk
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                17:00–18:00  Chronicles of Georgia (sunset)
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                19:30  Dinner
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day2-act1">
-              <label class="form-check-label" for="day2-act1">
-                20:30 Mtatsminda night view
-              </label>
-            </div>
-          </div>
-
-          <div class="plan-input-section">
-            <h6><i class="bi bi-plus-circle"></i> Add Plan to Day 2</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-8">
-                <input type="text" class="form-control" id="day2PlanInput" placeholder="Enter new activity or plan...">
-              </div>
-              <div class="col-md-4">
-                <button class="btn btn-add-plan w-100" onclick="addPlan(2)">
-                  <i class="bi bi-plus-lg"></i> Add Plan
-                </button>
-              </div>
-            </div>
-
-            <div class="plan-list" id="day2Plans">
-              <!-- Additional plans will be added here -->
-            </div>
-          </div>
-
-          <div class="mt-3">
-            <h6><i class="bi bi-cash"></i> Add Cost</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-6">
-                <input type="number" class="form-control new-cost" id="day2CostInput" placeholder="Amount in ₹">
-              </div>
-              <div class="col-md-6">
-                <button class="btn btn-add-cost w-100" onclick="addCost(2)">
-                  <i class="bi bi-plus-lg"></i> Add Cost
-                </button>
-              </div>
-            </div>
-            <div class="mt-2" id="day2Costs">
-              <!-- Cost items will be added here -->
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 3 -->
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day3">
-          Day 3 (19th Jan) – Kakheti & Sighnaghi
-          <span class="day-cost ms-auto me-3">₹<span id="day3Cost">0</span></span>
-        </button>
-      </h2>
-      <div id="day3" class="accordion-collapse collapse" data-bs-parent="#itinerary">
-        <div class="accordion-body">
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day3-act1">
-              <label class="form-check-label" for="day3-act1">
-                08:00 –  Leave Tbilisi
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day3-act1">
-              <label class="form-check-label" for="day3-act1">
-                10:30 – Reach Winery (Gurjaani / Kvareli)
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day3-act1">
-              <label class="form-check-label" for="day3-act1">
-                10:30–13:00 – Wine tasting: <br>-Chacha shots<br>- Georgian lunch
-              </label>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day3-act1">
-              <label class="form-check-label" for="day3-act1">
-                14:00 – Leave for Sighnaghi
-              </label>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day3-act1">
-              <label class="form-check-label" for="day3-act1">
-                14:45–16:30 – Explore Sighnaghi<br>-City wall<br>-Valley views
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day3-act1">
-              <label class="form-check-label" for="day3-act1">
-                16:30 – Leave Sighnaghi
-              </label>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day3-act1">
-              <label class="form-check-label" for="day3-act1">
-                19:00–19:30 – Reach Tbilisi<br>Dinner & rest
-              </label>
-            </div>
-          </div>
-
-
-          <div class="plan-input-section">
-            <h6><i class="bi bi-plus-circle"></i> Add Plan to Day 3</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-8">
-                <input type="text" class="form-control" id="day3PlanInput" placeholder="Enter new activity or plan...">
-              </div>
-              <div class="col-md-4">
-                <button class="btn btn-add-plan w-100" onclick="addPlan(3)">
-                  <i class="bi bi-plus-lg"></i> Add Plan
-                </button>
-              </div>
-            </div>
-
-            <div class="plan-list" id="day3Plans">
-              <!-- Additional plans will be added here -->
-            </div>
-          </div>
-
-          <div class="mt-3">
-            <h6><i class="bi bi-cash"></i> Add Cost</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-6">
-                <input type="number" class="form-control new-cost" id="day3CostInput" placeholder="Amount in ₹">
-              </div>
-              <div class="col-md-6">
-                <button class="btn btn-add-cost w-100" onclick="addCost(3)">
-                  <i class="bi bi-plus-lg"></i> Add Cost
-                </button>
-              </div>
-            </div>
-            <div class="mt-2" id="day3Costs">
-              <!-- Cost items will be added here -->
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 4 -->
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day4">
-          Day 4 (20th Jan)– Mtskheta & Uplistsikhe
-          <span class="day-cost ms-auto me-3">₹<span id="day4Cost">0</span></span>
-        </button>
-      </h2>
-      <div id="day4" class="accordion-collapse collapse" data-bs-parent="#itinerary">
-        <div class="accordion-body">
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day4-act1">
-              <label class="form-check-label" for="day4-act1">
-                08:30 – Leave Tbilisi
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day4-act1">
-              <label class="form-check-label" for="day4-act1">
-                09:30–10:15 – Jvari Monastery
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day4-act1">
-              <label class="form-check-label" for="day4-act1">
-                10:30–12:00 – Mtskheta Town + Svetitskhoveli
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day4-act1">
-              <label class="form-check-label" for="day4-act1">
-                12:15–13:15 – Lunch (Khachapuri / Khinkali)
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day4-act1">
-              <label class="form-check-label" for="day4-act1">
-                14:30–16:30 – Uplistsikhe Cave City
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day4-act1">
-              <label class="form-check-label" for="day4-act1">
-                16:30 – Leave
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day4-act1">
-              <label class="form-check-label" for="day4-act1">
-                19:00 – Back to Tbilisi<br>Pack for Kazbegi
-              </label>
-            </div>
-          </div>
-
-          <div class="plan-input-section">
-            <h6><i class="bi bi-plus-circle"></i> Add Plan to Day 4</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-8">
-                <input type="text" class="form-control" id="day4PlanInput" placeholder="Enter new activity or plan...">
-              </div>
-              <div class="col-md-4">
-                <button class="btn btn-add-plan w-100" onclick="addPlan(4)">
-                  <i class="bi bi-plus-lg"></i> Add Plan
-                </button>
-              </div>
-            </div>
-
-            <div class="plan-list" id="day4Plans">
-              <!-- Additional plans will be added here -->
-            </div>
-          </div>
-
-          <div class="mt-3">
-            <h6><i class="bi bi-cash"></i> Add Cost</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-6">
-                <input type="number" class="form-control new-cost" id="day4CostInput" placeholder="Amount in ₹">
-              </div>
-              <div class="col-md-6">
-                <button class="btn btn-add-cost w-100" onclick="addCost(4)">
-                  <i class="bi bi-plus-lg"></i> Add Cost
-                </button>
-              </div>
-            </div>
-            <div class="mt-2" id="day4Costs">
-              <!-- Cost items will be added here -->
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 5 -->
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day5">
-          Day 5 (21st Jan)– Tbilisi → Kazbegi
-          <span class="day-cost ms-auto me-3">₹<span id="day5Cost">0</span></span>
-        </button>
-      </h2>
-      <div id="day5" class="accordion-collapse collapse" data-bs-parent="#itinerary">
-        <div class="accordion-body">
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day5-act1">
-              <label class="form-check-label" for="day5-act1">
-                08:00 – Check-out & leave Tbilisi
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day5-act1">
-              <label class="form-check-label" for="day5-act1">
-                09:30–10:00 – Zhinvali Reservoir
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day5-act1">
-              <label class="form-check-label" for="day5-act1">
-                10:15–11:15 – Ananuri Fortress
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day5-act1">
-              <label class="form-check-label" for="day5-act1">
-                12:30–13:00 – Gudauri Friendship Monument
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day5-act1">
-              <label class="form-check-label" for="day5-act1">
-                13:30–14:00 – Lunch (Gudauri)
-              </label>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day5-act1">
-              <label class="form-check-label" for="day5-act1">
-                16:00–16:30 – Reach Kazbegi<br>Check-in & rest
-              </label>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day5-act1">
-              <label class="form-check-label" for="day5-act1">
-                17:00–18:00 – Gergeti Trinity Church (sunset)
-              </label>
-            </div>
-          </div>
-
-
-          <div class="plan-input-section">
-            <h6><i class="bi bi-plus-circle"></i> Add Plan to Day 5</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-8">
-                <input type="text" class="form-control" id="day5PlanInput" placeholder="Enter new activity or plan...">
-              </div>
-              <div class="col-md-4">
-                <button class="btn btn-add-plan w-100" onclick="addPlan(5)">
-                  <i class="bi bi-plus-lg"></i> Add Plan
-                </button>
-              </div>
-            </div>
-
-            <div class="plan-list" id="day5Plans">
-              <!-- Additional plans will be added here -->
-            </div>
-          </div>
-
-          <div class="mt-3">
-            <h6><i class="bi bi-cash"></i> Add Cost</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-6">
-                <input type="number" class="form-control new-cost" id="day5CostInput" placeholder="Amount in ₹">
-              </div>
-              <div class="col-md-6">
-                <button class="btn btn-add-cost w-100" onclick="addCost(5)">
-                  <i class="bi bi-plus-lg"></i> Add Cost
-                </button>
-              </div>
-            </div>
-            <div class="mt-2" id="day5Costs">
-              <!-- Cost items will be added here -->
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 6 -->
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day6">
-          Day 6 (22nd Jan) – Kazbegi Exploration
-          <span class="day-cost ms-auto me-3">₹<span id="day6Cost">0</span></span>
-        </button>
-      </h2>
-      <div id="day6" class="accordion-collapse collapse" data-bs-parent="#itinerary">
-        <div class="accordion-body">
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day6-act1">
-              <label class="form-check-label" for="day6-act1">
-                08:30 – Breakfast
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day6-act1">
-              <label class="form-check-label" for="day6-act1">
-                09:30–12:00 – Mountain hike / snow walk (weather dependent)
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day6-act1">
-              <label class="form-check-label" for="day6-act1">
-                13:00–14:00 – Lunch
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day6-act1">
-              <label class="form-check-label" for="day6-act1">
-                14:30–16:30 –<br>
-                  - Pansheti Mineral Pools (if open)<br> - Sno Stone Village
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day6-act1">
-              <label class="form-check-label" for="day6-act1">
-                Evening – Free / café / rest
-              </label>
-            </div>
-          </div>
-
-          <div class="plan-input-section">
-            <h6><i class="bi bi-plus-circle"></i> Add Plan to Day 6</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-8">
-                <input type="text" class="form-control" id="day6PlanInput" placeholder="Enter new activity or plan...">
-              </div>
-              <div class="col-md-4">
-                <button class="btn btn-add-plan w-100" onclick="addPlan(6)">
-                  <i class="bi bi-plus-lg"></i> Add Plan
-                </button>
-              </div>
-            </div>
-
-            <div class="plan-list" id="day6Plans">
-              <!-- Additional plans will be added here -->
-            </div>
-          </div>
-
-          <div class="mt-3">
-            <h6><i class="bi bi-cash"></i> Add Cost</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-6">
-                <input type="number" class="form-control new-cost" id="day6CostInput" placeholder="Amount in ₹">
-              </div>
-              <div class="col-md-6">
-                <button class="btn btn-add-cost w-100" onclick="addCost(6)">
-                  <i class="bi bi-plus-lg"></i> Add Cost
-                </button>
-              </div>
-            </div>
-            <div class="mt-2" id="day6Costs">
-              <!-- Cost items will be added here -->
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- DAY 7 -->
-    <div class="accordion-item">
-      <h2 class="accordion-header">
-        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day7">
-          Day 7 (23rd Jan)– Return to Tbilisi
-          <span class="day-cost ms-auto me-3">₹<span id="day7Cost">0</span></span>
-        </button>
-      </h2>
-      <div id="day7" class="accordion-collapse collapse" data-bs-parent="#itinerary">
-        <div class="accordion-body">
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day7-act1">
-              <label class="form-check-label" for="day7-act1">
-                09:00 – Leave Kazbegi
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day7-act1">
-              <label class="form-check-label" for="day7-act1">
-                14:00–15:00 – Reach Tbilisi and checkin
-              </label>
-            </div>
-          </div>
-
-          <div class="activity-item">
-            <div class="form-check flex-grow-1">
-              <input class="form-check-input done-check" type="checkbox" id="day7-act1">
-              <label class="form-check-label" for="day7-act1">
-                FREE
-              </label>
-            </div>
-          </div>
-
-          <div class="plan-input-section">
-            <h6><i class="bi bi-plus-circle"></i> Add Plan to Day 7</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-8">
-                <input type="text" class="form-control" id="day7PlanInput" placeholder="Enter new activity or plan...">
-              </div>
-              <div class="col-md-4">
-                <button class="btn btn-add-plan w-100" onclick="addPlan(7)">
-                  <i class="bi bi-plus-lg"></i> Add Plan
-                </button>
-              </div>
-            </div>
-
-            <div class="plan-list" id="day7Plans">
-              <!-- Additional plans will be added here -->
-            </div>
-          </div>
-
-          <div class="mt-3">
-            <h6><i class="bi bi-cash"></i> Add Cost</h6>
-            <div class="row g-2 mt-2">
-              <div class="col-md-6">
-                <input type="number" class="form-control new-cost" id="day7CostInput" placeholder="Amount in ₹">
-              </div>
-              <div class="col-md-6">
-                <button class="btn btn-add-cost w-100" onclick="addCost(7)">
-                  <i class="bi bi-plus-lg"></i> Add Cost
-                </button>
-              </div>
-            </div>
-            <div class="mt-2" id="day7Costs">
-              <!-- Cost items will be added here -->
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
+    <input type="file" id="lockEncFile" accept=".enc,.json" hidden>
   </div>
 </div>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- ==================== MAIN APP ==================== -->
+<div id="app" class="hidden">
+  <header class="hero">
+    <div class="hero-in">
+      <div>
+        <h1>🧭 <span id="heroTitle">Trip Planner</span></h1>
+        <div class="hero-sub" id="heroSub">Private Encrypted Travel Vault · Works Offline</div>
+      </div>
+      <div class="hero-actions np">
+        <span class="badge" id="syncBadge" style="background:rgba(255,255,255,.2);color:#fff">🔒 Local</span>
+        <button class="pill-btn" id="quickPullBtn" title="Pull latest encrypted vault from GitHub">🔄 Pull</button>
+        <button class="pill-btn" id="quickPushBtn" title="Encrypt and sync to GitHub">☁️ Sync</button>
+        <button class="pill-btn" id="lockNowBtn">🔒 Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap np">
+    <div class="tabs">
+      <button class="tab active" data-tab="itinerary">🗓️ Itinerary</button>
+      <button class="tab" data-tab="vault">🛂 Passports &amp; Files</button>
+      <button class="tab" data-tab="add">➕ Add / Edit</button>
+      <button class="tab" data-tab="sync">🔐 Sync &amp; Backup</button>
+    </div>
+  </nav>
+
+  <main>
+    <div id="toastArea"></div>
+
+    <!-- TAB 1: ITINERARY -->
+    <section class="panel active" id="tab-itinerary">
+      <div class="stats">
+        <div class="stat"><div class="k">Destination</div><div class="v" id="stDest">—</div></div>
+        <div class="stat"><div class="k">Status</div><div class="v" id="stDays">—</div></div>
+        <div class="stat"><div class="k">Bookings</div><div class="v" id="stItems">0</div></div>
+        <div class="stat"><div class="k">Vault Files</div><div class="v" id="stFiles">0</div></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🗓️ Trip Itinerary</span>
+          <button class="np" onclick="window.print()" style="font-size:.82rem;padding:6px 10px">🖨️ Print / PDF</button>
+        </h2>
+        <div class="filters np">
+          <input class="search-in" id="searchBox" placeholder="🔍 Search flights, hotels, refs…">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="flight">✈️ Flights</button>
+          <button class="chip" data-f="hotel">🏨 Hotels</button>
+          <button class="chip" data-f="transport">🚆 Transport</button>
+          <button class="chip" data-f="visa">🛂 Visa</button>
+          <button class="chip" data-f="sightseeing">🏛️ Places</button>
+        </div>
+        <div id="plan"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PASSPORTS & VAULT -->
+    <section class="panel" id="tab-vault">
+      <div class="banner ok np">
+        🛡️ <b>Offline Ready:</b> All passports, visas, and tickets below are stored locally on your device after unlocking — they open instantly even in Airplane Mode.
+      </div>
+      <div class="folders">
+        <div class="folder">
+          <div class="folder-hd">
+            <h3>📁 Sumit</h3>
+            <button class="p np" data-up="sumit" style="padding:6px 12px;font-size:.85rem">＋ Upload</button>
+          </div>
+          <div id="f-sumit"></div>
+        </div>
+        <div class="folder">
+          <div class="folder-hd">
+            <h3>📁 Priyanka</h3>
+            <button class="p np" data-up="priyanka" style="padding:6px 12px;font-size:.85rem">＋ Upload</button>
+          </div>
+          <div id="f-priyanka"></div>
+        </div>
+      </div>
+      <input type="file" id="fi" multiple hidden>
+    </section>
+
+    <!-- TAB 3: ADD / EDIT -->
+    <section class="panel" id="tab-add">
+      <div class="card">
+        <h2>🌍 Trip Details</h2>
+        <div class="grid">
+          <div class="span2"><label>Trip name / destination</label><input id="tname" placeholder="e.g. Georgia / Bali, Dec 2026"></div>
+          <div><label>Start date</label><input id="tstart" type="date"></div>
+          <div><label>End date</label><input id="tend" type="date"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="formHeading">➕ Add to Itinerary</h2>
+        <div class="grid">
+          <div><label>Type</label><select id="type"></select></div>
+          <div class="span2"><label>Name / what</label><input id="name" placeholder="e.g. Flight 6E 123 BLR → DEL"></div>
+          <div><label>Date</label><input id="date" type="date"></div>
+          <div><label>Time</label><input id="time" type="time"></div>
+          <div><label>End date (hotel check-out)</label><input id="date2" type="date"></div>
+          <div class="span2"><label>Location</label><input id="loc" placeholder="Airport terminal, hotel address…"></div>
+          <div class="span2"><label>Notes (PNR, booking ref, price, layover…)</label><textarea id="notes" rows="2"></textarea></div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Attach files (tickets, boarding passes, hotel vouchers…)</label>
+          <input type="file" id="afile" multiple>
+          <div id="acur" class="mut" style="margin-top:4px"></div>
+        </div>
+        <div class="bar">
+          <button class="p" id="add">＋ Add Entry</button>
+          <button id="cancel" hidden>Cancel Edit</button>
+          <button class="danger" id="del" hidden>🗑️ Delete Entry</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ENCRYPTED GITHUB SYNC & BACKUP -->
+    <section class="panel" id="tab-sync">
+      <div class="card">
+        <h2>☁️ Encrypted GitHub Sync (AES-256-GCM)</h2>
+        <p class="mut" style="margin-top:0">
+          Your itinerary and all passport/ticket files are encrypted inside your browser using <b>PBKDF2 (600,000 rounds) + AES-256-GCM</b> into a single unreadable file (<code>vault.enc</code>) before touching GitHub.
+        </p>
+        <div class="grid">
+          <div><label>GitHub Repo (owner/repo)</label><input id="ghRepo" value="smoothAutomaton/SUMITFILES"></div>
+          <div><label>Branch</label><input id="ghBranch" value="master"></div>
+          <div class="span2">
+            <label>Master Passphrase (shared only between Sumit &amp; Priyanka)</label>
+            <input id="syncPass" type="password" placeholder="Set or enter your strong passphrase">
+          </div>
+          <div class="span2">
+            <label>GitHub Fine-Grained Token (ONLY needed to push edits from phone/browser — saved locally, never uploaded)</label>
+            <input id="ghToken" type="password" placeholder="github_pat_... (Contents: Read & Write on SUMITFILES)">
+          </div>
+        </div>
+        <div class="bar">
+          <button class="p" id="pushGhBtn">☁️ Encrypt &amp; Push vault.enc to GitHub</button>
+          <button id="pullGhBtn">🔄 Pull &amp; Decrypt Latest from GitHub</button>
+          <button id="dlEncBtn">🔒 Download Encrypted vault.enc</button>
+        </div>
+        <div id="syncMsg" class="mut" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h2>💾 Migrate / Local Backup (Zero Data Loss)</h2>
+        <p class="mut" style="margin-top:0">
+          100% compatible with your existing <code>trip-planner.html</code> backups (<code>trip-backup.json</code>) and encrypted <code>vault.enc</code> files.
+        </p>
+        <div class="bar">
+          <button class="p" id="imp">📥 Import trip-backup.json / vault.enc</button>
+          <button id="exp">📤 Export Plain JSON Backup</button>
+          <button class="danger" id="clr">🗑️ Clear This Browser</button>
+        </div>
+        <input type="file" id="impf" accept=".json,.enc" hidden>
+      </div>
+
+      <div class="card">
+        <h2>🗂️ Archived Trips</h2>
+        <p class="mut" style="margin:0">
+          Your previous Georgia itinerary was preserved untouched: <a href="./georgia.html" target="_blank"><b>Open Georgia Trip Plan →</b></a>
+        </p>
+      </div>
+    </section>
+  </main>
+</div>
 
 <script>
-let totalCost = 0;
-let dayCosts = [0, 0, 0, 0, 0, 0, 0]; // Index 1-7 for days
-
-function addPlan(day) {
-  const input = document.getElementById(`day${day}PlanInput`);
-  const planText = input.value.trim();
-
-  if (!planText) return;
-
-  const planList = document.getElementById(`day${day}Plans`);
-  const planId = `day${day}-plan-${Date.now()}`;
-
-  const planHTML = `
-    <div class="activity-item" id="${planId}">
-      <div class="form-check flex-grow-1">
-        <input class="form-check-input done-check" type="checkbox" id="${planId}-check">
-        <label class="form-check-label" for="${planId}-check">
-          ${planText}
-        </label>
-      </div>
-      <button class="btn btn-sm btn-outline-danger" onclick="removePlan('${planId}')">
-        <i class="bi bi-trash"></i>
-      </button>
-    </div>
-  `;
-
-  planList.insertAdjacentHTML('beforeend', planHTML);
-  input.value = '';
+// ==================== REGISTER OFFLINE SERVICE WORKER ====================
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-function removePlan(planId) {
-  const planElement = document.getElementById(planId);
-  if (planElement) {
-    planElement.remove();
+// ==================== HELPERS & CONSTANTS ====================
+const $ = s => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const TY = {
+  flight: ['✈️', 'Flight'],
+  hotel: ['🏨', 'Hotel'],
+  transport: ['🚆', 'Transport'],
+  restaurant: ['🍽️', 'Restaurant'],
+  adventure: ['🧗', 'Adventure'],
+  sightseeing: ['🏛️', 'Sightseeing'],
+  visa: ['🛂', 'Visa / document'],
+  other: ['📌', 'Other']
+};
+Object.entries(TY).forEach(([k, v]) => { const o = el('option', null, v[0] + ' ' + v[1]); o.value = k; $('#type').append(o); });
+
+let S = { trip: { name: '', start: '', end: '' }, items: [] };
+let editing = null, activeFilter = 'all', activePassphrase = '';
+let FM = {};
+
+function toast(msg, kind = 'ok') {
+  const area = $('#toastArea');
+  const b = el('div', 'banner ' + kind, msg);
+  area.innerHTML = '';
+  area.append(b);
+  setTimeout(() => { if (b.parentNode) b.remove(); }, 5000);
+}
+
+// ==================== STORAGE (100% BACKWARD COMPATIBLE WITH trip-planner.html) ====================
+const save = () => localStorage.setItem('trip2', JSON.stringify(S));
+function loadLocalState() {
+  S = { trip: { name: '', start: '', end: '' }, items: [] };
+  try { S = { ...S, ...JSON.parse(localStorage.getItem('trip2') || '{}') }; } catch (e) {}
+}
+loadLocalState();
+
+const db = new Promise((res, rej) => {
+  const q = indexedDB.open('tripfiles', 1);
+  q.onupgradeneeded = () => q.result.createObjectStore('f', { keyPath: 'id' });
+  q.onsuccess = () => res(q.result);
+  q.onerror = () => rej(q.error);
+});
+const tx = async (m, fn) => {
+  const d = await db;
+  return new Promise((r, j) => {
+    const t = d.transaction('f', m), s = t.objectStore('f'), q = fn(s);
+    t.oncomplete = () => r(q && q.result);
+    t.onerror = () => j(t.error);
+  });
+};
+const allFiles = () => tx('readonly', s => s.getAll());
+
+// ==================== ZERO-KNOWLEDGE AES-256-GCM CRYPTO ENGINE ====================
+const b64u = {
+  enc: buf => {
+    let bin = '', bytes = new Uint8Array(buf);
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  },
+  dec: str => {
+    const bin = atob(str), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+};
+
+async function deriveKey(passphrase, salt, iterations = 600000) {
+  const enc = new TextEncoder();
+  const keyMat = await crypto.subtle.importKey('raw', enc.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations, hash: 'SHA-256' },
+    keyMat,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptPayload(obj, passphrase) {
+  if (!passphrase || passphrase.length < 6) throw new Error('Passphrase must be at least 6 characters.');
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const iterations = 600000;
+  const key = await deriveKey(passphrase, salt, iterations);
+  const plainBytes = new TextEncoder().encode(JSON.stringify(obj));
+  const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plainBytes);
+  return JSON.stringify({
+    v: 1,
+    alg: 'AES-256-GCM',
+    kdf: 'PBKDF2-SHA256',
+    iter: iterations,
+    salt: b64u.enc(salt),
+    iv: b64u.enc(iv),
+    ct: b64u.enc(cipherBuf),
+    updatedAt: new Date().toISOString()
+  });
+}
+
+async function decryptPayload(encText, passphrase) {
+  const pkg = JSON.parse(encText);
+  if (!pkg || pkg.alg !== 'AES-256-GCM' || !pkg.ct) throw new Error('Not a valid encrypted vault file.');
+  const salt = b64u.dec(pkg.salt);
+  const iv = b64u.dec(pkg.iv);
+  const ct = b64u.dec(pkg.ct);
+  const key = await deriveKey(passphrase, salt, pkg.iter || 600000);
+  try {
+    const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  } catch (e) {
+    throw new Error('Wrong passphrase (or corrupted vault).');
   }
 }
 
-function addCost(day) {
-  const input = document.getElementById(`day${day}CostInput`);
-  const value = Number(input.value);
+const toB64 = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
 
-  if (!value || value <= 0) return;
-
-  // Update total cost
-  totalCost += value;
-  document.getElementById("totalCost").innerText = totalCost.toLocaleString();
-
-  // Update day cost
-  dayCosts[day] += value;
-  document.getElementById(`day${day}Cost`).innerText = dayCosts[day].toLocaleString();
-
-  // Add cost item to list
-  const costList = document.getElementById(`day${day}Costs`);
-  const costId = `day${day}-cost-${Date.now()}`;
-
-  const costHTML = `
-    <div class="plan-item" id="${costId}">
-      <span>₹${value.toLocaleString()}</span>
-      <button class="btn btn-sm btn-outline-danger" onclick="removeCost(${day}, ${value}, '${costId}')">
-        <i class="bi bi-trash"></i>
-      </button>
-    </div>
-  `;
-
-  costList.insertAdjacentHTML('beforeend', costHTML);
-  input.value = '';
+async function buildBundle() {
+  const fs = await Promise.all((await allFiles()).map(async f => ({
+    id: f.id, name: f.name, type: f.type, size: f.size, folder: f.folder, data: await toB64(f.blob)
+  })));
+  return { S, files: fs };
 }
 
-function removeCost(day, amount, costId) {
-  // Remove from totals
-  totalCost -= amount;
-  dayCosts[day] -= amount;
-
-  // Update displays
-  document.getElementById("totalCost").innerText = totalCost.toLocaleString();
-  document.getElementById(`day${day}Cost`).innerText = dayCosts[day].toLocaleString();
-
-  // Remove element
-  const costElement = document.getElementById(costId);
-  if (costElement) {
-    costElement.remove();
+async function restoreBundle(d, replaceExisting = true) {
+  if (!d || !d.S) throw new Error('Invalid trip backup structure.');
+  S = { trip: { name: '', start: '', end: '' }, items: [], ...d.S };
+  save();
+  if (replaceExisting) await tx('readwrite', s => s.clear());
+  for (const f of d.files || []) {
+    const blob = await (await fetch(f.data)).blob();
+    await tx('readwrite', s => s.put({ id: f.id, name: f.name, type: f.type, size: f.size, folder: f.folder, blob }));
   }
+  syncHeaderInputs();
+  await renderAll();
 }
 
-// Handle checkbox clicks for done items
-document.addEventListener("change", e => {
-  if (e.target.classList.contains("done-check")) {
-    const label = e.target.nextElementSibling;
-    const activityItem = e.target.closest('.activity-item');
+// ==================== GITHUB SYNC SETTINGS ====================
+function loadSyncPrefs() {
+  $('#ghRepo').value = localStorage.getItem('gh_repo') || 'smoothAutomaton/SUMITFILES';
+  $('#ghBranch').value = localStorage.getItem('gh_branch') || 'master';
+  $('#ghToken').value = localStorage.getItem('gh_token') || '';
+}
+['ghRepo', 'ghBranch', 'ghToken'].forEach(id => {
+  const key = id === 'ghRepo' ? 'gh_repo' : id === 'ghBranch' ? 'gh_branch' : 'gh_token';
+  $('#' + id).addEventListener('input', () => localStorage.setItem(key, $('#' + id).value.trim()));
+});
+loadSyncPrefs();
 
-    if (label) {
-      label.classList.toggle("done");
+async function fetchRemoteVaultText() {
+  const repo = ($('#ghRepo').value || 'smoothAutomaton/SUMITFILES').trim();
+  const branch = ($('#ghBranch').value || 'master').trim();
+  const token = ($('#ghToken').value || '').trim();
+
+  // If user has a GitHub token (works for BOTH private & public repos!), use GitHub Contents API
+  if (token) {
+    const res = await fetch(`https://api.github.com/repos/${repo}/contents/vault.enc?ref=${encodeURIComponent(branch)}`, {
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw+json' },
+      cache: 'no-store'
+    });
+    if (res.ok) return await res.text();
+  }
+  // Otherwise try same-origin ./vault.enc (GitHub Pages / offline cache)
+  const res = await fetch('./vault.enc?t=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) throw new Error('No vault.enc found on GitHub yet. Click "Open / Setup Local Data" to create your first encrypted vault!');
+  return await res.text();
+}
+
+async function pushVaultToGitHub() {
+  const repo = $('#ghRepo').value.trim();
+  const branch = $('#ghBranch').value.trim() || 'master';
+  const token = $('#ghToken').value.trim();
+  const pass = ($('#syncPass').value || activePassphrase).trim();
+
+  if (!pass || pass.length < 6) return toast('Enter a Master Passphrase (min 6 chars) in Sync & Backup first.', 'err');
+  if (!token) return toast('Paste your GitHub Fine-Grained Token (or use "Download Encrypted vault.enc" to git push manually).', 'warn');
+
+  activePassphrase = pass;
+  $('#syncMsg').textContent = 'Encrypting with AES-256-GCM (600,000 PBKDF2 rounds)…';
+  try {
+    const bundle = await buildBundle();
+    const encText = await encryptPayload(bundle, pass);
+    localStorage.setItem('vault_enc_cache', encText);
+
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/vault.enc`;
+    const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+
+    // Get existing SHA if vault.enc already exists
+    let sha = undefined;
+    const check = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+    if (check.ok) sha = (await check.json()).sha;
+
+    const bytes = new TextEncoder().encode(encText);
+    const body = {
+      message: 'chore: update encrypted travel vault (' + new Date().toISOString().slice(0, 16) + 'Z)',
+      content: b64u.enc(bytes),
+      branch,
+      ...(sha ? { sha } : {})
+    };
+
+    $('#syncMsg').textContent = 'Uploading encrypted vault.enc to GitHub…';
+    const put = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if (!put.ok) {
+      const err = await put.json().catch(() => ({}));
+      throw new Error(err.message || ('GitHub API HTTP ' + put.status));
     }
-    if (activityItem) {
-      activityItem.classList.toggle("done");
-    }
+    $('#syncBadge').textContent = '☁️ Synced';
+    $('#syncMsg').textContent = '✅ Encrypted vault.enc synced to GitHub at ' + new Date().toLocaleTimeString();
+    toast('✅ Encrypted vault synced to GitHub! Your wife can now tap Pull on her phone.', 'ok');
+  } catch (e) {
+    $('#syncMsg').textContent = '⚠️ ' + e.message;
+    toast('⚠️ Sync failed: ' + e.message, 'err');
   }
+}
+
+async function pullVaultFromGitHub(passOverride) {
+  const pass = (passOverride || $('#syncPass').value || activePassphrase).trim();
+  if (!pass) throw new Error('Please enter your Master Passphrase.');
+  let encText;
+  try {
+    encText = await fetchRemoteVaultText();
+    localStorage.setItem('vault_enc_cache', encText);
+  } catch (netErr) {
+    encText = localStorage.getItem('vault_enc_cache');
+    if (!encText) throw netErr;
+  }
+  const bundle = await decryptPayload(encText, pass);
+  activePassphrase = pass;
+  $('#syncPass').value = pass;
+  await restoreBundle(bundle, true);
+  $('#syncBadge').textContent = '🔓 Unlocked';
+}
+
+// ==================== LOCK SCREEN ACTIONS ====================
+function showApp() {
+  $('#lockScreen').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  syncHeaderInputs();
+  renderAll();
+}
+
+function lockApp() {
+  activePassphrase = '';
+  $('#passIn').value = '';
+  $('#app').classList.add('hidden');
+  $('#lockScreen').classList.remove('hidden');
+  $('#lockStatus').textContent = 'Vault locked.';
+  $('#lockStatus').className = 'lock-status';
+}
+
+$('#unlockBtn').onclick = async () => {
+  const pass = $('#passIn').value.trim();
+  const st = $('#lockStatus');
+  if (!pass) { st.textContent = 'Please enter your passphrase.'; st.className = 'lock-status err'; return; }
+  st.textContent = 'Decrypting vault (PBKDF2-SHA256 + AES-256-GCM)…';
+  st.className = 'lock-status';
+  try {
+    await pullVaultFromGitHub(pass);
+    st.textContent = 'Unlocked!';
+    st.className = 'lock-status ok';
+    showApp();
+  } catch (e) {
+    st.textContent = '⚠️ ' + e.message;
+    st.className = 'lock-status err';
+  }
+};
+$('#passIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#unlockBtn').click(); });
+
+$('#openLocalBtn').onclick = () => {
+  loadLocalState();
+  showApp();
+  toast('Opened local browser storage. Go to "Sync & Backup" to import trip-backup.json and create vault.enc.', 'warn');
+};
+
+$('#importEncLockBtn').onclick = () => $('#lockEncFile').click();
+$('#lockEncFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const txt = await f.text();
+  const pass = $('#passIn').value.trim() || prompt('Enter Master Passphrase to unlock ' + f.name + ':');
+  if (!pass) return;
+  try {
+    const bundle = await decryptPayload(txt, pass);
+    activePassphrase = pass;
+    $('#syncPass').value = pass;
+    await restoreBundle(bundle, true);
+    showApp();
+    toast('✅ Decrypted ' + f.name + ' locally!', 'ok');
+  } catch (err) {
+    $('#lockStatus').textContent = '⚠️ ' + err.message;
+    $('#lockStatus').className = 'lock-status err';
+  }
+  e.target.value = '';
+};
+
+$('#lockNowBtn').onclick = lockApp;
+$('#quickPushBtn').onclick = pushVaultToGitHub;
+$('#pushGhBtn').onclick = pushVaultToGitHub;
+$('#quickPullBtn').onclick = async () => {
+  try {
+    const pass = activePassphrase || $('#syncPass').value.trim() || prompt('Enter Master Passphrase to pull latest vault:');
+    if (!pass) return;
+    await pullVaultFromGitHub(pass);
+    toast('✅ Pulled & decrypted latest vault from GitHub!', 'ok');
+  } catch (e) { toast('⚠️ ' + e.message, 'err'); }
+};
+$('#pullGhBtn').onclick = $('#quickPullBtn').onclick;
+
+$('#dlEncBtn').onclick = async () => {
+  const pass = ($('#syncPass').value || activePassphrase).trim() || prompt('Choose a strong Master Passphrase (min 6 chars):');
+  if (!pass) return;
+  try {
+    const encText = await encryptPayload(await buildBundle(), pass);
+    activePassphrase = pass;
+    $('#syncPass').value = pass;
+    dl('vault.enc', encText, 'application/octet-stream');
+    toast('✅ Downloaded encrypted vault.enc! Put it in SUMITFILES and git push.', 'ok');
+  } catch (e) { toast('⚠️ ' + e.message, 'err'); }
+};
+
+// ==================== TABS & FILTERS ====================
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  c.classList.add('on');
+  activeFilter = c.dataset.f;
+  renderPlan();
+});
+$('#searchBox').oninput = () => renderPlan();
+
+// ==================== TRIP HEADER & STATS ====================
+function syncHeaderInputs() {
+  [['tname', 'name'], ['tstart', 'start'], ['tend', 'end']].forEach(([id, k]) => {
+    $('#' + id).value = S.trip[k] || '';
+  });
+}
+[['tname', 'name'], ['tstart', 'start'], ['tend', 'end']].forEach(([id, k]) => {
+  $('#' + id).oninput = () => { S.trip[k] = $('#' + id).value; save(); renderStats(); };
 });
 
-// Add enter key support for plan inputs
-for (let i = 1; i <= 7; i++) {
-  const input = document.getElementById(`day${i}PlanInput`);
-  if (input) {
-    input.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
-        addPlan(i);
-      }
-    });
+const fmt = d => {
+  if (!d) return '';
+  const x = new Date(d + 'T00:00:00');
+  return isNaN(x) ? d : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+};
+
+async function renderStats() {
+  const t = S.trip;
+  $('#heroTitle').textContent = t.name || 'Private Trip Planner';
+  $('#stDest').textContent = t.name || 'Not set';
+  $('#stItems').textContent = String(S.items.length);
+  const files = await allFiles();
+  $('#stFiles').textContent = String(files.length);
+
+  if (t.start) {
+    const startD = new Date(t.start + 'T00:00:00');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const diff = Math.round((startD - today) / 86400000);
+    if (diff > 0) $('#stDays').textContent = `In ${diff} day${diff === 1 ? '' : 's'}`;
+    else if (t.end && new Date(t.end + 'T00:00:00') >= today) $('#stDays').textContent = `Day ${Math.abs(diff) + 1} Live`;
+    else $('#stDays').textContent = fmt(t.start);
+    $('#heroSub').textContent = t.end ? `${fmt(t.start)} → ${fmt(t.end)}` : fmt(t.start);
+  } else {
+    $('#stDays').textContent = '—';
+    $('#heroSub').textContent = 'AES-256 Encrypted Travel Vault · Works Offline';
   }
 }
 
-// Add enter key support for cost inputs
-for (let i = 1; i <= 7; i++) {
-  const input = document.getElementById(`day${i}CostInput`);
-  if (input) {
-    input.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') {
-        addCost(i);
-      }
-    });
-  }
+// ==================== ITINERARY CRUD ====================
+function resetForm() {
+  editing = null;
+  ['name', 'date', 'time', 'date2', 'loc', 'notes', 'afile'].forEach(i => $('#' + i).value = '');
+  $('#add').textContent = '＋ Add Entry';
+  $('#formHeading').textContent = '➕ Add to Itinerary';
+  $('#cancel').hidden = true;
+  $('#del').hidden = true;
+  $('#acur').textContent = '';
 }
+$('#cancel').onclick = resetForm;
+$('#del').onclick = () => {
+  if (!confirm('Delete this itinerary entry?')) return;
+  S.items = S.items.filter(x => x.id !== editing);
+  save(); resetForm(); renderAll(); switchTab('itinerary');
+};
+$('#add').onclick = async () => {
+  const name = $('#name').value.trim();
+  if (!name) return $('#name').focus();
+  const old = editing ? (S.items.find(x => x.id === editing) || {}).files || [] : [];
+  const ids = [...old];
+  for (const f of [...$('#afile').files]) {
+    const id = Date.now() + Math.random();
+    await tx('readwrite', s => s.put({ id, name: f.name, type: f.type, size: f.size, blob: f }));
+    ids.push(id);
+  }
+  const it = {
+    id: editing || Date.now() + Math.random(),
+    type: $('#type').value, name, date: $('#date').value, time: $('#time').value,
+    date2: $('#date2').value, loc: $('#loc').value.trim(), notes: $('#notes').value.trim(), files: ids
+  };
+  if (editing) S.items = S.items.map(x => x.id === editing ? it : x);
+  else S.items.push(it);
+  save(); resetForm(); await renderAll(); switchTab('itinerary');
+  toast('✅ Saved! Tap "☁️ Sync" when ready to update your encrypted GitHub vault.', 'ok');
+};
+
+function editItem(it) {
+  editing = it.id;
+  $('#type').value = it.type; $('#name').value = it.name; $('#date').value = it.date;
+  $('#time').value = it.time; $('#date2').value = it.date2 || ''; $('#loc').value = it.loc; $('#notes').value = it.notes;
+  $('#add').textContent = '💾 Save Changes';
+  $('#formHeading').textContent = '✏️ Edit Entry';
+  $('#cancel').hidden = false; $('#del').hidden = false;
+  $('#acur').textContent = (it.files || []).length ? `${it.files.length} file(s) already attached — new files will be added` : '';
+  switchTab('add');
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function groups(items) {
+  const g = {};
+  items.forEach(i => { (g[i.date || ''] = g[i.date || ''] || []).push(i); });
+  const keys = Object.keys(g).filter(k => k).sort();
+  if (g['']) keys.push('');
+  keys.forEach(k => g[k].sort((a, b) => (a.time || '99').localeCompare(b.time || '99')));
+  return keys.map(k => [k, g[k]]);
+}
+
+// ==================== PREVIEW + RUSSIAN/ARABIC OCR TRANSLATOR (PRESERVED!) ====================
+function preview(f, cls) {
+  const d = el('details', cls);
+  const icon = f.type.startsWith('image/') ? '🖼️ ' : f.type === 'application/pdf' ? '📕 ' : '📎 ';
+  d.append(el('summary', null, icon + f.name));
+  let url = null;
+  d.ontoggle = () => {
+    if (!d.open || url) return;
+    url = URL.createObjectURL(f.blob);
+    let v;
+    if (f.type.startsWith('image/')) { v = el('img'); v.src = url; }
+    else if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) { v = el('iframe'); v.src = url; }
+    else { v = el('a', null, 'Open / download this file'); v.href = url; v.target = '_blank'; v.download = f.name; }
+    v.className = 'pvv';
+    const row = el('div', 'pvrow'), left = el('div', 'pvl'), right = el('div', 'pvr');
+    const bt = el('button', null, '🌐 Show English version'), out = el('div', 'tout');
+    left.append(v); right.append(bt, out);
+    bt.onclick = () => translateFile(f, bt, out);
+    row.append(left, right); d.append(row);
+  };
+  return d;
+}
+
+const loadScript = u => new Promise((r, j) => {
+  const s = document.createElement('script'); s.src = u; s.onload = r;
+  s.onerror = () => j(new Error('Could not load OCR/PDF library (internet needed first time only).'));
+  document.head.append(s);
+});
+const PIPES = {}, TRS = {}, TI = new Map();
+let TFJS = null, DET = null;
+function prepTranslators(say) {
+  if (self.LanguageDetector && !DET) DET = LanguageDetector.create().catch(() => { DET = null; });
+  if (!self.Translator) return;
+  ['ru', 'ar'].forEach(l => {
+    if (!TRS[l]) TRS[l] = Translator.create({
+      sourceLanguage: l, targetLanguage: 'en',
+      monitor(m) { m.addEventListener('downloadprogress', e => say('Downloading ' + l + ' pack: ' + Math.round(e.loaded * 100) + '%')); }
+    }).catch(() => { delete TRS[l]; });
+  });
+}
+async function viaModel(lang, p, say) {
+  if (!PIPES[lang]) {
+    say('Loading offline ' + lang + ' → English model…');
+    PIPES[lang] = (async () => {
+      TFJS = TFJS || await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+      return TFJS.pipeline('translation', 'Xenova/opus-mt-' + lang + '-en', {
+        progress_callback: x => { if (x.status === 'progress') say('Downloading ' + lang + ' model: ' + Math.round(x.progress) + '%'); }
+      });
+    })().catch(e => { delete PIPES[lang]; throw e; });
+  }
+  const t = await PIPES[lang], parts = p.split(/(?<=[.!?\u061f])\s+/), o = [];
+  for (const s of parts) if (s.trim()) o.push((await t(s.trim(), { max_new_tokens: 200, no_repeat_ngram_size: 3 }))[0].translation_text);
+  return o.join(' ');
+}
+async function trans(lang, p, say) {
+  if (self.Translator && !trans.noChrome) {
+    try {
+      if (!TRS[lang]) TRS[lang] = Translator.create({ sourceLanguage: lang, targetLanguage: 'en' });
+      return await (await TRS[lang]).translate(p);
+    } catch (e) { trans.noChrome = true; delete TRS[lang]; }
+  }
+  return viaModel(lang, p, say);
+}
+async function transLine(src, say) {
+  const re = /[\u0400-\u04FF\u0600-\u06FF\u0750-\u077F]+(?:[\s,.\-:;()\u00ab\u00bb"'\u060c]+[\u0400-\u04FF\u0600-\u06FF\u0750-\u077F]+)*/g;
+  let o = '', last = 0, m;
+  while (m = re.exec(src)) {
+    o += src.slice(last, m.index);
+    const t = (await trans(/[\u0400-\u04FF]/.test(m[0]) ? 'ru' : 'ar', m[0], say)).trim().replace(/[.\s]+$/, '');
+    o += t; last = m.index + m[0].length;
+  }
+  return o + src.slice(last);
+}
+async function toCanvases(f, say) {
+  const cs = [];
+  if (f.type.startsWith('image/')) {
+    const bm = await createImageBitmap(f.blob), s = Math.min(2, 2000 / Math.max(bm.width, bm.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bm.width * s); c.height = Math.round(bm.height * s);
+    c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); return [c];
+  }
+  if (!self.pdfjsLib) {
+    say('Loading PDF reader…');
+    await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  }
+  const pdf = await pdfjsLib.getDocument({ data: await f.blob.arrayBuffer() }).promise;
+  for (let i = 1; i <= Math.min(pdf.numPages, 6); i++) {
+    say('Rendering page ' + i + '…');
+    const p = await pdf.getPage(i), vp = p.getViewport({ scale: 2 }), c = document.createElement('canvas');
+    c.width = vp.width; c.height = vp.height;
+    await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    cs.push(c);
+  }
+  return cs;
+}
+async function ocrLines(c, say, tag) {
+  if (!self.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+  const d = (await Tesseract.recognize(c, 'rus+ara+eng', {
+    logger: m => { if (m.status) say(tag + 'reading text: ' + m.status + ' ' + Math.round((m.progress || 0) * 100) + '%'); }
+  })).data;
+  if (d.lines && d.lines.length) return d.lines;
+  const o = []; (d.blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => o.push(l))));
+  return o;
+}
+function paintLine(ctx, l, txt) {
+  const { x0, y0, x1, y1 } = l.bbox, w = x1 - x0, h = y1 - y0, pad = 2;
+  const X = Math.max(0, x0 - pad), Y = Math.max(0, y0 - pad), W = w + pad * 2, H = h + pad * 2;
+  const im = ctx.getImageData(X, Y, W, H).data;
+  let sum = 0, n = im.length / 4;
+  for (let i = 0; i < im.length; i += 4) sum += im[i] * .3 + im[i + 1] * .59 + im[i + 2] * .11;
+  const mean = sum / n;
+  let lr = 0, lg = 0, lb = 0, ln = 0, dr = 0, dg = 0, db = 0, dn = 0;
+  for (let i = 0; i < im.length; i += 4) {
+    const L = im[i] * .3 + im[i + 1] * .59 + im[i + 2] * .11;
+    if (L > mean) { lr += im[i]; lg += im[i + 1]; lb += im[i + 2]; ln++; } else { dr += im[i]; dg += im[i + 1]; db += im[i + 2]; dn++; }
+  }
+  const lightBg = ln >= dn, k = lightBg ? ln : dn;
+  const r = Math.round((lightBg ? lr : dr) / (k || 1)), g = Math.round((lightBg ? lg : dg) / (k || 1)), b = Math.round((lightBg ? lb : db) / (k || 1));
+  ctx.textBaseline = 'middle'; ctx.direction = 'ltr'; ctx.textAlign = 'left';
+  let fs = Math.max(10, h * .8); const fam = 'system-ui,Arial,sans-serif';
+  ctx.font = fs + 'px ' + fam;
+  const maxW = Math.max(w, Math.min(ctx.canvas.width - x0 - 4, w * 1.8));
+  while (ctx.measureText(txt).width > maxW && fs > 8) { fs -= 1; ctx.font = fs + 'px ' + fam; }
+  const tw = ctx.measureText(txt).width, FW = Math.min(ctx.canvas.width - X, Math.max(W, tw + pad * 2 + 4));
+  ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.fillRect(X, Y, FW, H);
+  ctx.fillStyle = (r * .3 + g * .59 + b * .11) > 128 ? '#111' : '#fff';
+  ctx.fillText(txt, x0, y0 + h / 2);
+}
+async function translateFile(f, bt, out) {
+  bt.disabled = true; const say = m => out.textContent = m;
+  try {
+    try { prepTranslators(say); } catch (e) {}
+    let r = TI.get(f.id);
+    if (!r) {
+      const cs = await toCanvases(f, say), all = [];
+      for (let i = 0; i < cs.length; i++) {
+        const tag = cs.length > 1 ? `Page ${i + 1}/${cs.length} – ` : '', ctx = cs[i].getContext('2d');
+        const ls = (await ocrLines(cs[i], say, tag)).filter(l => (l.confidence === undefined || l.confidence > 35) && /[\u0400-\u04FF\u0600-\u06FF\u0750-\u077F]/.test(l.text || '') && l.bbox);
+        for (let k = 0; k < ls.length; k++) {
+          say(`${tag}translating line ${k + 1} of ${ls.length}…`);
+          const en = await transLine(ls[k].text.trim(), say);
+          paintLine(ctx, ls[k], en.trim()); all.push(en.trim());
+        }
+      }
+      r = { cs, text: all.join('\n') }; TI.set(f.id, r);
+    }
+    out.textContent = '';
+    if (!r.text) out.append(el('div', 'mut', 'No Russian/Arabic text found – showing original.'));
+    r.cs.forEach(c => { c.className = 'pvv'; c.style.width = '100%'; c.style.height = 'auto'; out.append(c); });
+    if (r.text) { const dd = el('details'); dd.append(el('summary', null, 'English text'), el('div', 'ttxt', r.text)); out.append(dd); }
+  } catch (e) { out.textContent = '⚠️ ' + e.message; }
+  bt.disabled = false;
+}
+
+// ==================== RENDERING ====================
+async function renderPlan() {
+  FM = {}; (await allFiles()).forEach(f => FM[f.id] = f);
+  const p = $('#plan'); p.textContent = '';
+  const q = ($('#searchBox').value || '').trim().toLowerCase();
+  const filtered = S.items.filter(i => {
+    if (activeFilter !== 'all' && i.type !== activeFilter) return false;
+    if (q && !(i.name + ' ' + i.loc + ' ' + i.notes + ' ' + i.date).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!filtered.length) {
+    p.append(el('div', 'empty', S.items.length ? 'No matching entries for this filter.' : 'No itinerary entries yet. Tap "➕ Add / Edit" or import your backup in "🔐 Sync & Backup".'));
+    return;
+  }
+  let n = 0;
+  groups(filtered).forEach(([d, list]) => {
+    const box = el('div', 'day');
+    const h = el('h3');
+    h.append(el('span', null, d ? `Day ${++n} · ${fmt(d)}` : 'Unscheduled'), el('span', 'mut', `${list.length} item${list.length === 1 ? '' : 's'}`));
+    box.append(h);
+    list.forEach(it => {
+      const r = el('div', 'item'), T = TY[it.type] || TY.other;
+      r.append(el('div', 'ic', T[0]), el('div', 'tm', it.time || '—'));
+      const b = el('div', 'bd');
+      b.append(el('b', null, it.name));
+      if (it.date2) b.append(el('div', 'mut', 'Check-out: ' + fmt(it.date2)));
+      if (it.loc) b.append(el('div', 'mut', '📍 ' + it.loc));
+      if (it.notes) b.append(el('div', 'mut', it.notes));
+      (it.files || []).forEach(id => { const f = FM[id]; if (f) b.append(preview(f, 'att')); });
+      r.append(b);
+      const eb = el('button', 'x np', '✎'); eb.title = 'Edit / delete'; eb.onclick = () => editItem(it);
+      r.append(eb);
+      box.append(r);
+    });
+    p.append(box);
+  });
+}
+
+let curFolder = null;
+document.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { curFolder = b.dataset.up; $('#fi').click(); });
+$('#fi').onchange = async () => {
+  for (const f of [...$('#fi').files]) {
+    await tx('readwrite', s => s.put({ id: Date.now() + Math.random(), name: f.name, type: f.type, size: f.size, blob: f, folder: curFolder }));
+  }
+  $('#fi').value = '';
+  await renderAll();
+  toast('✅ File added! Tap "☁️ Sync" to push encrypted vault to GitHub.', 'ok');
+};
+
+const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+function dl(name, data, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+
+async function renderFiles() {
+  const all = await allFiles();
+  ['sumit', 'priyanka'].forEach(fo => {
+    const b = $('#f-' + fo); b.textContent = '';
+    const fs = all.filter(f => f.folder === fo);
+    if (!fs.length) { b.append(el('div', 'empty', 'No files yet. Tap "＋ Upload" to add passports, visas, or tickets.')); return; }
+    fs.forEach(f => {
+      const r = el('div', 'file');
+      const d = el('button', 'x np', '⬇'); d.title = 'Download'; d.onclick = () => dl(f.name, f.blob, f.type);
+      const x = el('button', 'x np', '✕'); x.title = 'Delete';
+      x.onclick = async () => { if (!confirm('Delete ' + f.name + '?')) return; await tx('readwrite', s => s.delete(f.id)); renderAll(); };
+      r.append(preview(f, 'pv'), el('span', 'mut', kb(f.size)), d, x);
+      b.append(r);
+    });
+  });
+}
+
+async function renderAll() {
+  await renderStats();
+  await renderPlan();
+  await renderFiles();
+}
+
+// ==================== IMPORT / EXPORT / CLEAR ====================
+$('#exp').onclick = async () => {
+  const bundle = await buildBundle();
+  dl('trip-backup.json', JSON.stringify(bundle), 'application/json');
+};
+$('#imp').onclick = () => $('#impf').click();
+$('#impf').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const txt = await f.text();
+    const parsed = JSON.parse(txt);
+    if (parsed && parsed.alg === 'AES-256-GCM') {
+      const pass = ($('#syncPass').value || activePassphrase).trim() || prompt('Enter Master Passphrase to decrypt ' + f.name + ':');
+      if (!pass) return;
+      const bundle = await decryptPayload(txt, pass);
+      activePassphrase = pass; $('#syncPass').value = pass;
+      await restoreBundle(bundle, true);
+      toast('✅ Decrypted and imported ' + f.name + '!', 'ok');
+    } else {
+      await restoreBundle(parsed, false);
+      toast('✅ Imported existing trip-backup.json (zero data lost)! Now encrypt & sync to GitHub.', 'ok');
+    }
+  } catch (err) { toast('⚠️ Import failed: ' + err.message, 'err'); }
+  e.target.value = '';
+};
+$('#clr').onclick = async () => {
+  if (!confirm('Delete all trip entries and files from THIS browser? (Your GitHub vault.enc is not deleted.)')) return;
+  localStorage.removeItem('trip2');
+  await tx('readwrite', s => s.clear());
+  location.reload();
+};
 </script>
-
 </body>
 </html>
