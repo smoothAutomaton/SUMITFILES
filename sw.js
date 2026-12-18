@@ -1,4 +1,4 @@
-const CACHE = 'sumit-travel-vault-v1';
+const CACHE = 'sumit-travel-vault-v3';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', e => {
