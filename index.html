@@ -151,7 +151,7 @@ img.pvv{max-height:520px;object-fit:contain}
       <button id="openLocalBtn" type="button" style="font-size:.82rem;padding:7px 11px">📱 Open / Setup Local Data</button>
       <button id="importEncLockBtn" type="button" style="font-size:.82rem;padding:7px 11px">📂 Unlock Local vault.enc</button>
     </div>
-    <div class="mut" style="margin-top:10px;font-size:.75rem">Vault v3 · IndexedDB Offline Cache</div>
+    <div class="mut" style="margin-top:10px;font-size:.75rem">Vault v4 · IndexedDB Offline Cache</div>
     <input type="file" id="lockEncFile" accept=".enc,.json" hidden>
   </div>
 </div>
@@ -355,7 +355,18 @@ function toast(msg, kind = 'ok') {
 }
 
 // ==================== STORAGE (100% BACKWARD COMPATIBLE WITH trip-planner.html) ====================
-const save = () => localStorage.setItem('trip2', JSON.stringify(S));
+const markDirty = () => {
+  localStorage.setItem('vault_dirty', '1');
+  if ($('#syncBadge')) $('#syncBadge').textContent = '🟠 Unsynced';
+};
+const clearDirty = () => {
+  localStorage.removeItem('vault_dirty');
+  if ($('#syncBadge')) $('#syncBadge').textContent = '☁️ Synced';
+};
+const save = (dirty = true) => {
+  localStorage.setItem('trip2', JSON.stringify(S));
+  if (dirty) markDirty();
+};
 function loadLocalState() {
   S = { trip: { name: '', start: '', end: '' }, items: [] };
   try { S = { ...S, ...JSON.parse(localStorage.getItem('trip2') || '{}') }; } catch (e) {}
@@ -451,7 +462,7 @@ async function buildBundle() {
 async function restoreBundle(d, replaceExisting = true) {
   if (!d || !d.S) throw new Error('Invalid trip backup structure.');
   S = { trip: { name: '', start: '', end: '' }, items: [], ...d.S };
-  save();
+  save(false);
   if (replaceExisting) await tx('readwrite', s => s.clear());
   for (const f of d.files || []) {
     const blob = await (await fetch(f.data)).blob();
@@ -530,7 +541,7 @@ async function pushVaultToGitHub() {
       const err = await put.json().catch(() => ({}));
       throw new Error(err.message || ('GitHub API HTTP ' + put.status));
     }
-    $('#syncBadge').textContent = '☁️ Synced';
+    clearDirty();
     $('#syncMsg').textContent = '✅ Encrypted vault.enc synced to GitHub at ' + new Date().toLocaleTimeString();
     toast('✅ Encrypted vault synced to GitHub! Your wife can now tap Pull on her phone.', 'ok');
   } catch (e) {
@@ -539,7 +550,7 @@ async function pushVaultToGitHub() {
   }
 }
 
-async function pullVaultFromGitHub(passOverride) {
+async function pullVaultFromGitHub(passOverride, forceOverwrite = false) {
   const pass = (passOverride || $('#syncPass').value || activePassphrase).trim();
   if (!pass) throw new Error('Please enter your Master Passphrase.');
   let encText;
@@ -555,9 +566,17 @@ async function pullVaultFromGitHub(passOverride) {
   }
   const bundle = await decryptPayload(encText, pass);
   activePassphrase = pass;
+  sessionStorage.setItem('vault_pass', pass);
   $('#syncPass').value = pass;
+  if (!forceOverwrite && localStorage.getItem('vault_dirty') === '1') {
+    loadLocalState();
+    $('#syncBadge').textContent = '🟠 Unsynced';
+    return 'kept_local';
+  }
   await restoreBundle(bundle, true);
+  clearDirty();
   $('#syncBadge').textContent = '🔓 Unlocked';
+  return 'pulled';
 }
 
 // ==================== LOCK SCREEN ACTIONS ====================
@@ -570,6 +589,7 @@ function showApp() {
 
 function lockApp() {
   activePassphrase = '';
+  sessionStorage.removeItem('vault_pass');
   $('#passIn').value = '';
   $('#app').classList.add('hidden');
   $('#lockScreen').classList.remove('hidden');
@@ -584,10 +604,13 @@ $('#unlockBtn').onclick = async () => {
   st.textContent = 'Decrypting vault (PBKDF2-SHA256 + AES-256-GCM)…';
   st.className = 'lock-status';
   try {
-    await pullVaultFromGitHub(pass);
+    const mode = await pullVaultFromGitHub(pass, false);
     st.textContent = 'Unlocked!';
     st.className = 'lock-status ok';
     showApp();
+    if (mode === 'kept_local') {
+      toast('🟠 Kept your unsynced local changes! Tap "☁️ Sync" (with GitHub token) to save them to GitHub, or "🔄 Pull" to reload from GitHub.', 'warn');
+    }
   } catch (e) {
     st.textContent = '⚠️ ' + e.message;
     st.className = 'lock-status err';
@@ -626,9 +649,10 @@ $('#quickPushBtn').onclick = pushVaultToGitHub;
 $('#pushGhBtn').onclick = pushVaultToGitHub;
 $('#quickPullBtn').onclick = async () => {
   try {
+    if (localStorage.getItem('vault_dirty') === '1' && !confirm('You have unsynced local edits. Pulling from GitHub will overwrite them. Continue?')) return;
     const pass = activePassphrase || $('#syncPass').value.trim() || prompt('Enter Master Passphrase to pull latest vault:');
     if (!pass) return;
-    await pullVaultFromGitHub(pass);
+    await pullVaultFromGitHub(pass, true);
     toast('✅ Pulled & decrypted latest vault from GitHub!', 'ok');
   } catch (e) { toast('⚠️ ' + e.message, 'err'); }
 };
@@ -956,6 +980,7 @@ $('#fi').onchange = async () => {
     await tx('readwrite', s => s.put({ id: Date.now() + Math.random(), name: f.name, type: f.type, size: f.size, blob: f, folder: curFolder }));
   }
   $('#fi').value = '';
+  markDirty();
   await renderAll();
   toast('✅ File added! Tap "☁️ Sync" to push encrypted vault to GitHub.', 'ok');
 };
@@ -978,7 +1003,7 @@ async function renderFiles() {
       const r = el('div', 'file');
       const d = el('button', 'x np', '⬇'); d.title = 'Download'; d.onclick = () => dl(f.name, f.blob, f.type);
       const x = el('button', 'x np', '✕'); x.title = 'Delete';
-      x.onclick = async () => { if (!confirm('Delete ' + f.name + '?')) return; await tx('readwrite', s => s.delete(f.id)); renderAll(); };
+      x.onclick = async () => { if (!confirm('Delete ' + f.name + '?')) return; await tx('readwrite', s => s.delete(f.id)); markDirty(); renderAll(); };
       r.append(preview(f, 'pv'), el('span', 'mut', kb(f.size)), d, x);
       b.append(r);
     });
@@ -1019,9 +1044,27 @@ $('#impf').onchange = async e => {
 $('#clr').onclick = async () => {
   if (!confirm('Delete all trip entries and files from THIS browser? (Your GitHub vault.enc is not deleted.)')) return;
   localStorage.removeItem('trip2');
+  localStorage.removeItem('vault_dirty');
+  sessionStorage.removeItem('vault_pass');
   await tx('readwrite', s => s.clear());
   location.reload();
 };
+
+// Keep unlocked across normal tab refreshes so local edits stay visible immediately
+(function autoResumeSession() {
+  const savedPass = sessionStorage.getItem('vault_pass');
+  if (savedPass) {
+    activePassphrase = savedPass;
+    $('#syncPass').value = savedPass;
+    loadLocalState();
+    showApp();
+    if (localStorage.getItem('vault_dirty') === '1') {
+      $('#syncBadge').textContent = '🟠 Unsynced';
+    } else {
+      $('#syncBadge').textContent = '🔓 Unlocked';
+    }
+  }
+})();
 </script>
 </body>
 </html>
