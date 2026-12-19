@@ -131,7 +131,7 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);
     <input id="passIn" type="password" placeholder="Enter Passphrase" autocomplete="current-password">
     <button class="btn p full" id="unlockBtn">🔓 Unlock</button>
     <div id="lockMsg" class="lock-msg"></div>
-    <div class="lock-ver">v5 · Mobile PDF Reader &amp; Offline Ready</div>
+    <div class="lock-ver">v6 · Auto-Sync · Mobile PDF Reader</div>
   </div>
 </div>
 
@@ -218,13 +218,17 @@ input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);
       </div>
 
       <div class="sec-card">
-        <div class="sec-hdr"><h2>💾 Encrypted Vault &amp; Backup</h2></div>
-        <p style="margin:0 0 12px;font-size:.88rem;color:var(--mut)">
-          After adding items or files on your laptop, download an updated encrypted <b>vault.enc</b> to replace the one in GitHub.
+        <div class="sec-hdr"><h2>☁️ Automatic Sync (Setup Once)</h2></div>
+        <p style="margin:0 0 10px;font-size:.86rem;color:var(--mut)">
+          Paste a GitHub Fine-Grained Token (scoped only to <b>SUMITFILES</b> → Contents: Read &amp; Write) once. After that, every new file or itinerary edit <b>automatically encrypts &amp; saves to GitHub</b> — no manual downloads ever.
         </p>
+        <label for="ghToken">GitHub Token (stored only on this device)</label>
+        <input id="ghToken" type="password" placeholder="github_pat_..." style="margin-bottom:8px">
+        <div id="syncState" style="font-size:.84rem;color:var(--mut);margin-bottom:10px"></div>
         <div class="bar">
-          <button class="btn p" id="dlEncBtn">🔒 Download Encrypted vault.enc</button>
-          <button class="btn" id="impBtn">📥 Import vault.enc / backup.json</button>
+          <button class="btn p" id="syncNowBtn">☁️ Sync Now</button>
+          <button class="btn" id="dlEncBtn">🔒 Download vault.enc</button>
+          <button class="btn" id="impBtn">📥 Import Backup</button>
           <button class="btn" onclick="window.print()">🖨️ Print</button>
         </div>
         <input type="file" id="impf" accept=".enc,.json" hidden>
@@ -370,16 +374,99 @@ async function restoreBundle(d, replace = true) {
   }
 }
 
+const GH_REPO = 'smoothAutomaton/SUMITFILES', GH_BRANCH = 'master';
+let syncTimer = null, syncInFlight = false;
+
+$('#ghToken').value = localStorage.getItem('gh_token') || '';
+$('#ghToken').addEventListener('input', () => {
+  localStorage.setItem('gh_token', $('#ghToken').value.trim());
+  $('#syncState').textContent = $('#ghToken').value.trim() ? '✅ Auto-sync enabled on this device.' : 'No token set (local-only until token is added).';
+});
+$('#syncState').textContent = $('#ghToken').value.trim() ? '✅ Auto-sync enabled on this device.' : 'Paste token once to enable automatic sync.';
+
+async function autoSyncToGitHub(manual = false) {
+  const token = (localStorage.getItem('gh_token') || '').trim();
+  const pass = activePass;
+  if (!token) {
+    if (manual) toast('⚠️ Paste your GitHub Token above first to enable Auto-Sync.');
+    return;
+  }
+  if (!pass) {
+    if (manual) toast('⚠️ Unlock with your passphrase first.');
+    return;
+  }
+  if (syncInFlight) return;
+  syncInFlight = true;
+  $('#syncState').textContent = '☁️ Encrypting & syncing to GitHub…';
+  try {
+    const enc = await encryptVault(await buildBundle(), pass);
+    try { await tx('readwrite', s => s.put({ id: '__vault_enc_cache__', meta: true, text: enc })); } catch (_) {}
+
+    const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/vault.enc`;
+    const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
+    let sha;
+    const chk = await fetch(`${apiUrl}?ref=${GH_BRANCH}`, { headers, cache: 'no-store' });
+    if (chk.ok) sha = (await chk.json()).sha;
+
+    const put = await fetch(apiUrl, {
+      method: 'PUT', headers,
+      body: JSON.stringify({
+        message: 'auto-sync encrypted vault (' + new Date().toISOString().slice(0, 16) + 'Z)',
+        content: b64u.enc(new TextEncoder().encode(enc)),
+        branch: GH_BRANCH,
+        ...(sha ? { sha } : {})
+      })
+    });
+    if (!put.ok) {
+      const err = await put.json().catch(() => ({}));
+      throw new Error(err.message || ('HTTP ' + put.status));
+    }
+    localStorage.removeItem('vault_dirty');
+    $('#syncState').textContent = '✅ Auto-synced to GitHub at ' + new Date().toLocaleTimeString();
+    toast('☁️ Auto-synced encrypted vault to GitHub!');
+  } catch (e) {
+    $('#syncState').textContent = '⚠️ Sync failed: ' + e.message;
+    if (manual) toast('⚠️ Sync failed: ' + e.message);
+  } finally {
+    syncInFlight = false;
+  }
+}
+
+function scheduleAutoSync() {
+  clearTimeout(syncTimer);
+  if ((localStorage.getItem('gh_token') || '').trim()) {
+    $('#syncState').textContent = '☁️ Saving to GitHub…';
+    syncTimer = setTimeout(() => autoSyncToGitHub(false), 1200);
+  }
+}
+$('#syncNowBtn').onclick = () => autoSyncToGitHub(true);
+
 // ==================== UNLOCK / LOCK ====================
 async function unlockWithPass(pass) {
   let encText = null;
-  try {
-    const res = await fetch('./vault.enc?t=' + Date.now(), { cache: 'no-store' });
-    if (res.ok) {
-      encText = await res.text();
-      try { await tx('readwrite', s => s.put({ id: '__vault_enc_cache__', meta: true, text: encText })); } catch (_) {}
-    }
-  } catch (_) {}
+  const token = (localStorage.getItem('gh_token') || '').trim();
+  // Try GitHub API first when token exists (always instant latest, zero GitHub Pages CDN delay!)
+  if (token) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/vault.enc?ref=${GH_BRANCH}`, {
+        headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github.raw+json' },
+        cache: 'no-store'
+      });
+      if (r.ok) {
+        encText = await r.text();
+        try { await tx('readwrite', s => s.put({ id: '__vault_enc_cache__', meta: true, text: encText })); } catch (_) {}
+      }
+    } catch (_) {}
+  }
+  if (!encText) {
+    try {
+      const res = await fetch('./vault.enc?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        encText = await res.text();
+        try { await tx('readwrite', s => s.put({ id: '__vault_enc_cache__', meta: true, text: encText })); } catch (_) {}
+      }
+    } catch (_) {}
+  }
 
   if (!encText) {
     const cached = await tx('readonly', s => s.get('__vault_enc_cache__'));
@@ -537,7 +624,7 @@ function syncTripInputs() {
   [['tname', 'name'], ['tstart', 'start'], ['tend', 'end']].forEach(([id, k]) => { $('#' + id).value = S.trip[k] || ''; });
 }
 [['tname', 'name'], ['tstart', 'start'], ['tend', 'end']].forEach(([id, k]) => {
-  $('#' + id).oninput = () => { S.trip[k] = $('#' + id).value; saveLocal(); renderHeader(); };
+  $('#' + id).oninput = () => { S.trip[k] = $('#' + id).value; saveLocal(); renderHeader(); scheduleAutoSync(); };
 });
 
 function renderHeader() {
@@ -611,6 +698,7 @@ $('#fi').onchange = async () => {
   localStorage.setItem('vault_dirty', '1');
   await renderAll();
   toast('✅ Document added!');
+  scheduleAutoSync();
 };
 
 async function renderDocs() {
@@ -635,6 +723,7 @@ async function renderDocs() {
         await tx('readwrite', s => s.delete(f.id));
         localStorage.setItem('vault_dirty', '1');
         renderAll();
+        scheduleAutoSync();
       };
       row.append(openBtn, dlB, delB);
       box.append(row);
@@ -656,7 +745,7 @@ $('#cancelBtn').onclick = resetForm;
 $('#delBtn').onclick = () => {
   if (!confirm('Delete this entry?')) return;
   S.items = S.items.filter(x => x.id !== editing);
-  saveLocal(); resetForm(); renderAll(); switchTab('itinerary');
+  saveLocal(); resetForm(); renderAll(); switchTab('itinerary'); scheduleAutoSync();
 };
 $('#saveItemBtn').onclick = async () => {
   const name = $('#name').value.trim();
@@ -677,6 +766,7 @@ $('#saveItemBtn').onclick = async () => {
   else S.items.push(it);
   saveLocal(); resetForm(); await renderAll(); switchTab('itinerary');
   toast('✅ Saved!');
+  scheduleAutoSync();
 };
 
 function startEdit(it) {
